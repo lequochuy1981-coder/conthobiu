@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Món quà sinh nhật đặc biệt dành cho Chi - Thế giới ảo ngọt ngào">
+    <title>🎂 Món Quà Siu Cấp VIP Pro - Happy Birthday Chi! 🎂</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Pacifico&family=Quicksand:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ============================================ */
+        /* RESET & GLOBAL                               */
+        /* ============================================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        /* ============================================ */
+        /* SCENE 1: LOADING SCREEN                      */
+        /* ============================================ */
+        #scene-loading {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #FFE4EC 0%, #FFC2D6 30%, #FFBED4 50%, #FFD6E5 70%, #FFF0F5 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: opacity 1s ease-out;
+        }
+
+        /* Floating icons */
+        .floating-icon {
+            position: absolute;
+            font-size: 2rem;
+            animation: floatAround 8s ease-in-out infinite;
+            opacity: 0.7;
+            filter: drop-shadow(0 2px 6px rgba(255, 105, 180, 0.3));
+            pointer-events: none;
+            user-select: none;
+        }
+
+        @keyframes floatAround {
+
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg) scale(1);
+            }
+
+            25% {
+                transform: translateY(-20px) rotate(5deg) scale(1.1);
+            }
+
+            50% {
+                transform: translateY(-10px) rotate(-3deg) scale(1.05);
+            }
+
+            75% {
+                transform: translateY(-25px) rotate(4deg) scale(1.08);
+            }
+        }
+
+        /* Sparkle particles */
+        .sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: radial-gradient(circle, #fff 0%, rgba(255, 255, 255, 0) 70%);
+            border-radius: 50%;
+            animation: sparkleAnim 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sparkleAnim {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Main title - candy/gummy style */
+        .main-title {
+            font-family: 'Baloo 2', cursive;
+            font-size: clamp(2rem, 6vw, 4.5rem);
+            font-weight: 800;
+            color: #fff;
+            text-shadow:
+                0 2px 0 #FF85A2,
+                0 4px 0 #FF6B8A,
+                0 6px 0 #FF5278,
+                0 8px 15px rgba(255, 82, 120, 0.35),
+                0 0 30px rgba(255, 255, 255, 0.5);
+            letter-spacing: 2px;
+            text-align: center;
+            padding: 0 20px;
+            animation: candyBounce 2s ease-in-out infinite;
+            position: relative;
+            z-index: 10;
+            -webkit-text-stroke: 1.5px rgba(255, 105, 150, 0.4);
+        }
+
+        @keyframes candyBounce {
+
+            0%,
+            100% {
+                transform: scale(1) rotate(-0.5deg);
+            }
+
+            50% {
+                transform: scale(1.03) rotate(0.5deg);
+            }
+        }
+
+        .main-title::before {
+            content: '✨';
+            position: absolute;
+            left: -40px;
+            top: -10px;
+            font-size: 1.5rem;
+            animation: starSpin 2s linear infinite;
+        }
+
+        .main-title::after {
+            content: '✨';
+            position: absolute;
+            right: -40px;
+            bottom: -10px;
+            font-size: 1.5rem;
+            animation: starSpin 2s linear infinite reverse;
+        }
+
+        @keyframes starSpin {
+            0% {
+                transform: rotate(0deg) scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: rotate(180deg) scale(1.3);
+                opacity: 0.7;
+            }
+
+            100% {
+                transform: rotate(360deg) scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* Subtitle */
+        .subtitle {
+            font-family: 'Quicksand', sans-serif;
+            font-size: clamp(0.8rem, 2vw, 1.1rem);
+            color: rgba(255, 255, 255, 0.85);
+            margin-top: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            text-shadow: 0 1px 4px rgba(255, 105, 180, 0.3);
+        }
+
+        /* Loading section */
+        .loading-section {
+            position: absolute;
+            bottom: 12%;
+            width: 80%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .loading-text {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .loading-text span {
+            animation: dotPulse 1.5s ease-in-out infinite;
+        }
+
+        .loading-text span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .loading-text span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes dotPulse {
+
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Candy loading bar */
+        .loading-bar-container {
+            width: 100%;
+            height: 28px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 3px solid rgba(255, 255, 255, 0.6);
+            box-shadow:
+                0 4px 15px rgba(255, 105, 180, 0.3),
+                inset 0 2px 4px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+
+        .loading-bar-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 11px;
+            background: linear-gradient(90deg,
+                    #FF6B9D 0%, #FF85B3 15%, #FFB6C1 25%,
+                    #FF85B3 35%, #FF6B9D 50%, #FF85B3 65%,
+                    #FFB6C1 75%, #FF85B3 85%, #FF6B9D 100%);
+            background-size: 200% 100%;
+            animation: candyStripeMove 1.5s linear infinite;
+            transition: width 0.3s ease;
+            position: relative;
+        }
+
+        .loading-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 4px;
+            right: 4px;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.35);
+            border-radius: 3px;
+        }
+
+        @keyframes candyStripeMove {
+            0% {
+                background-position: 0% 0%;
+            }
+
+            100% {
+                background-position: 200% 0%;
+            }
+        }
+
+        .loading-bar-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(45deg,
+                    transparent,
+                    transparent 8px,
+                    rgba(255, 255, 255, 0.1) 8px,
+                    rgba(255, 255, 255, 0.1) 16px);
+            border-radius: 11px;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .loading-percent {
+            font-family: 'Baloo 2', cursive;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 8px;
+            font-weight: 600;
+        }
+
+        /* Small candy decorations on loading bar */
+        .candy-deco {
+            position: absolute;
+            font-size: 1rem;
+            z-index: 2;
+        }
+
+        .candy-deco.left {
+            left: -16px;
+            top: -2px;
+        }
+
+        .candy-deco.right {
+            right: -16px;
+            top: -2px;
+        }
+
+        /* ============================================ */
+        /* SCENE 2: MEADOW                              */
+        /* ============================================ */
+        #scene-meadow {
+            position: fixed;
+            inset: 0;
+            display: none;
+            z-index: 500;
+            overflow: hidden;
+        }
+
+        /* Sky */
+        .sky {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg,
+                    #87CEEB 0%, #B0E0F6 30%, #D4F1F9 50%,
+                    #E8F8FF 65%, #F5FCFF 80%);
+        }
+
+        /* Sun */
+        .sun {
+            position: absolute;
+            top: 8%;
+            right: 15%;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle, #FFE57F 0%, #FFD54F 40%, rgba(255, 213, 79, 0) 70%);
+            border-radius: 50%;
+            animation: sunGlow 4s ease-in-out infinite;
+        }
+
+        @keyframes sunGlow {
+
+            0%,
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 60px rgba(255, 213, 79, 0.5);
+            }
+
+            50% {
+                transform: scale(1.08);
+                box-shadow: 0 0 80px rgba(255, 213, 79, 0.7);
+            }
+        }
+
+        /* Clouds */
+        .cloud {
+            position: absolute;
+            background: white;
+            border-radius: 50px;
+            opacity: 0.85;
+            filter: blur(1px);
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .cloud-1 {
+            width: 120px;
+            height: 40px;
+            top: 12%;
+            left: -150px;
+            animation: cloudMove 25s linear infinite;
+        }
+
+        .cloud-1::before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 20px;
+        }
+
+        .cloud-1::after {
+            width: 60px;
+            height: 55px;
+            top: -20px;
+            left: 50px;
+        }
+
+        .cloud-2 {
+            width: 100px;
+            height: 35px;
+            top: 20%;
+            left: -120px;
+            animation: cloudMove 30s linear infinite 5s;
+        }
+
+        .cloud-2::before {
+            width: 45px;
+            height: 45px;
+            top: -22px;
+            left: 15px;
+        }
+
+        .cloud-2::after {
+            width: 50px;
+            height: 48px;
+            top: -18px;
+            left: 40px;
+        }
+
+        .cloud-3 {
+            width: 90px;
+            height: 30px;
+            top: 8%;
+            left: -100px;
+            animation: cloudMove 22s linear infinite 12s;
+        }
+
+        .cloud-3::before {
+            width: 40px;
+            height: 40px;
+            top: -20px;
+            left: 10px;
+        }
+
+        .cloud-3::after {
+            width: 45px;
+            height: 42px;
+            top: -16px;
+            left: 35px;
+        }
+
+        @keyframes cloudMove {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(calc(100vw + 250px));
+            }
+        }
+
+        /* Grass / Ground */
+        .ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 45%;
+            background: linear-gradient(180deg, #7BC67E 0%, #6ABF6E 20%, #5CB85C 50%, #4CAF50 100%);
+            border-radius: 50% 50% 0 0 / 8% 8% 0 0;
+        }
+
+        .ground::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 0;
+            right: 0;
+            height: 20px;
+            background: linear-gradient(180deg, rgba(123, 198, 126, 0) 0%, #7BC67E 100%);
+        }
+
+        /* Grass blades */
+        .grass-container {
+            position: absolute;
+            bottom: 44%;
+            width: 100%;
+            height: 30px;
+            overflow: visible;
+        }
+
+        .grass-blade {
+            position: absolute;
+            width: 3px;
+            background: linear-gradient(to top, #5CB85C, #8FD98F);
+            border-radius: 50% 50% 0 0;
+            transform-origin: bottom center;
+            animation: grassSway 3s ease-in-out infinite;
+        }
+
+        @keyframes grassSway {
+
+            0%,
+            100% {
+                transform: rotate(-5deg);
+            }
+
+            50% {
+                transform: rotate(5deg);
+            }
+        }
+
+        /* Flowers on meadow */
+        .meadow-flower {
+            position: absolute;
+            font-size: 1.8rem;
+            animation: flowerSway 4s ease-in-out infinite;
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.15));
+        }
+
+        @keyframes flowerSway {
+
+            0%,
+            100% {
+                transform: rotate(-3deg) scale(1);
+            }
+
+            50% {
+                transform: rotate(3deg) scale(1.05);
+            }
+        }
+
+        /* Butterflies */
+        .butterfly {
+            position: absolute;
+            font-size: 1.4rem;
+            animation: butterflyFly 12s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        @keyframes butterflyFly {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            25% {
+                transform: translate(50px, -30px) rotate(10deg);
+            }
+
+            50% {
+                transform: translate(20px, -50px) rotate(-5deg);
+            }
+
+            75% {
+                transform: translate(-30px, -20px) rotate(8deg);
+            }
+
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+        }
+
+        /* Dove */
+        .dove-container {
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            z-index: 100;
+            transition: all 4s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        .dove-container.fly-in {
+            top: 30%;
+            right: 35%;
+        }
+
+        .dove {
+            font-size: 4rem;
+            animation: doveFlap 0.6s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+            transform: scaleX(-1);
+        }
+
+        @keyframes doveFlap {
+
+            0%,
+            100% {
+                transform: scaleX(-1) translateY(0);
+            }
+
+            50% {
+                transform: scaleX(-1) translateY(-8px);
+            }
+        }
+
+        /* Letter */
+        .letter-container {
+            position: absolute;
+            top: 38%;
+            right: 33%;
+            z-index: 101;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .letter-container.show {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .letter {
+            width: 180px;
+            height: 130px;
+            background: linear-gradient(135deg, #FFF8E7 0%, #FFFDF5 50%, #FFF3D6 100%);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow:
+                0 8px 25px rgba(0, 0, 0, 0.15),
+                0 2px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+            border: 2px solid #F0D9A0;
+        }
+
+        .letter::before {
+            content: '💌';
+            position: absolute;
+            top: -20px;
+            font-size: 2rem;
+        }
+
+        .letter-stamp {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+        }
+
+        .letter-heart {
+            font-size: 2rem;
+            margin-bottom: 8px;
+            animation: heartPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        .letter-text {
+            font-family: 'Pacifico', cursive;
+            font-size: 0.75rem;
+            color: #8B6914;
+            margin-bottom: 10px;
+        }
+
+        .open-btn {
+            font-family: 'Baloo 2', cursive;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 8px 30px;
+            background: linear-gradient(135deg, #FF6B9D, #FF85B3);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 107, 157, 0.4);
+            transition: all 0.3s ease;
+            letter-spacing: 2px;
+        }
+
+        .open-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(255, 107, 157, 0.6);
+            background: linear-gradient(135deg, #FF5289, #FF6BA3);
+        }
+
+        .open-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* ============================================ */
+        /* SCENE 3: DARK WORLD WITH FLOATING TEXT       */
+        /* ============================================ */
+        #scene-dark {
+            position: fixed;
+            inset: 0;
+            background: #000;
+            display: none;
+            z-index: 900;
+            overflow: hidden;
+            opacity: 0;
+        }
+
+        /* Subtle background glow */
+        #scene-dark::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 105, 180, 0.05) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .floating-text {
+            position: absolute;
+            white-space: nowrap;
+            font-family: 'Pacifico', cursive;
+            color: #FF69B4;
+            pointer-events: none;
+            will-change: transform, opacity;
+        }
+
+        /* Small floating hearts in dark scene */
+        .dark-heart {
+            position: absolute;
+            font-size: 0.8rem;
+            opacity: 0;
+            animation: darkHeartFloat 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes darkHeartFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0.5);
+            }
+
+            20% {
+                opacity: 0.6;
+            }
+
+            80% {
+                opacity: 0.6;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-20vh) scale(1.2);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ============================================ -->
+    <!-- SCENE 1: LOADING SCREEN                      -->
+    <!-- ============================================ -->
+    <div id="scene-loading">
+        <!-- Floating candy/sweet icons -->
+        <div class="floating-icons-container" id="floatingIcons"></div>
+
+        <!-- Sparkle particles -->
+        <div id="sparkles"></div>
+
+        <!-- Main title -->
+        <div style="text-align:center; position:relative; z-index:10;">
+            <h1 class="main-title">món quà siu cấp vip pro</h1>
+            <p class="subtitle">✦ đang chuẩn bị điều bất ngờ ✦</p>
+        </div>
+
+        <!-- Loading section -->
+        <div class="loading-section">
+            <div class="loading-text">
+                Đang tải tài nguyên<span>.</span><span>.</span><span>.</span>
+            </div>
+            <div class="loading-bar-container" style="position:relative;">
+                <span class="candy-deco left">🍬</span>
+                <div class="loading-bar-fill" id="loadingBar"></div>
+                <span class="candy-deco right">🍭</span>
+            </div>
+            <div class="loading-percent" id="loadingPercent">0%</div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCENE 2: MEADOW                              -->
+    <!-- ============================================ -->
+    <div id="scene-meadow">
+        <div class="sky">
+            <div class="sun"></div>
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+            <div class="cloud cloud-3"></div>
+        </div>
+
+        <!-- Butterflies -->
+        <div class="butterfly" style="top:25%; left:20%; animation-delay:0s; font-size:1.6rem;">🦋</div>
+        <div class="butterfly" style="top:18%; left:60%; animation-delay:3s; font-size:1.2rem;">🦋</div>
+        <div class="butterfly" style="top:35%; left:75%; animation-delay:6s; font-size:1rem;">🦋</div>
+
+        <div class="grass-container" id="grassContainer"></div>
+
+        <div class="ground"></div>
+
+        <!-- Meadow flowers -->
+        <div class="meadow-flower" style="bottom:38%; left:10%; animation-delay:0s;">🌸</div>
+        <div class="meadow-flower" style="bottom:35%; left:25%; animation-delay:0.5s;">🌷</div>
+        <div class="meadow-flower" style="bottom:40%; left:40%; animation-delay:1s;">🌻</div>
+        <div class="meadow-flower" style="bottom:36%; left:55%; animation-delay:1.5s;">🌺</div>
+        <div class="meadow-flower" style="bottom:39%; left:70%; animation-delay:2s;">🌼</div>
+        <div class="meadow-flower" style="bottom:37%; left:85%; animation-delay:2.5s;">🌸</div>
+        <div class="meadow-flower" style="bottom:33%; left:15%; animation-delay:0.7s; font-size:1.4rem;">🌹</div>
+        <div class="meadow-flower" style="bottom:34%; left:48%; animation-delay:1.3s; font-size:1.4rem;">💐</div>
+        <div class="meadow-flower" style="bottom:32%; left:80%; animation-delay:0.3s; font-size:1.4rem;">🌷</div>
+
+        <!-- Dove -->
+        <div class="dove-container" id="doveContainer">
+            <div class="dove">🕊️</div>
+        </div>
+
+        <!-- Letter -->
+        <div class="letter-container" id="letterContainer">
+            <div class="letter">
+                <span class="letter-stamp">❤️</span>
+                <div class="letter-heart">💝</div>
+                <div class="letter-text">Dành cho Chi~</div>
+                <button class="open-btn" id="openBtn" onclick="openLetter()">
+
+
+                    MỞ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- SCENE 3: DARK WORLD                          -->
+    <!-- ============================================ -->
+    <div id="scene-dark" id="sceneDark">
+        <div id="darkHearts"></div>
+        <div id="floatingTexts"></div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- BACKGROUND MUSIC (optional)                  -->
+    <!-- ============================================ -->
+
+    <script>
+        // ============================================
+        // CONFIGURATION
+        // ============================================
+        const LOADING_DURATION = 5000; // 5 seconds loading
+        const DOVE_DELAY = 1500; // delay before dove flies in
+        const LETTER_DELAY = 4500; // delay before letter appears (after dove arrives)
+
+        // ============================================
+        // SCENE 1: LOADING
+        // ============================================
+        function createFloatingIcons() {
+            const icons = ['🍬', '🍰', '🐰', '🌸', '🍭', '🧁', '🌺', '🍫', '🎀', '🍩', '🐇', '🌷', '🍪', '🎂', '🍡', '🌹', '🎁', '💖'];
+            const container = document.getElementById('scene-loading');
+
+            for (let i = 0; i < 30; i++) {
+                const icon = document.createElement('div');
+                icon.className = 'floating-icon';
+                icon.textContent = icons[Math.floor(Math.random() * icons.length)];
+                icon.style.left = Math.random() * 90 + 5 + '%';
+                icon.style.top = Math.random() * 80 + 5 + '%';
+                icon.style.fontSize = (Math.random() * 1.5 + 1.2) + 'rem';
+                icon.style.animationDuration = (Math.random() * 4 + 5) + 's';
+                icon.style.animationDelay = (Math.random() * 5) + 's';
+                icon.style.opacity = Math.random() * 0.4 + 0.3;
+                container.appendChild(icon);
+            }
+        }
+
+        function createSparkles() {
+            const container = document.getElementById('scene-loading');
+            for (let i = 0; i < 20; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                sparkle.style.animationDelay = (Math.random() * 3) + 's';
+                sparkle.style.width = (Math.random() * 4 + 3) + 'px';
+                sparkle.style.height = sparkle.style.width;
+                container.appendChild(sparkle);
+            }
+        }
+
+        function startLoading() {
+            const bar = document.getElementById('loadingBar');
+            const percent = document.getElementById('loadingPercent');
+            let progress = 0;
+            const startTime = Date.now();
+
+            const messages = [
+                'Đang tải tài nguyên',
+                'Đang tạo thế giới ảo',
+                'Đang rắc bụi phép',
+                'Đang chuẩn bị niềm vui',
+                'Sắp xong rồi nè'
+            ];
+
+            const textEl = document.querySelector('.loading-text');
+
+            const interval = setInterval(() => {
+                const elapsed = Date.now() - startTime;
+                progress = Math.min((elapsed / LOADING_DURATION) * 100, 100);
+
+                bar.style.width = progress + '%';
+                percent.textContent = Math.floor(progress) + '%';
+
+                // Change loading message
+                const msgIndex = Math.min(Math.floor(progress / 25), messages.length - 1);
+                textEl.innerHTML = messages[msgIndex] + '<span>.</span><span>.</span><span>.</span>';
+
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    percent.textContent = '100% ✨';
+                    setTimeout(() => {
+                        transitionToMeadow();
+                    }, 600);
+                }
+            }, 50);
+        }
+
+        // ============================================
+        // TRANSITION: LOADING → MEADOW
+        // ============================================
+        function transitionToMeadow() {
+            const loading = document.getElementById('scene-loading');
+            const meadow = document.getElementById('scene-meadow');
+
+            loading.style.opacity = '0';
+            meadow.style.display = 'block';
+
+            setTimeout(() => {
+                loading.style.display = 'none';
+                startMeadowScene();
+            }, 1000);
+        }
+
+        // ============================================
+        // SCENE 2: MEADOW
+        // ============================================
+        function createGrass() {
+            const container = document.getElementById('grassContainer');
+            for (let i = 0; i < 80; i++) {
+                const blade = document.createElement('div');
+                blade.className = 'grass-blade';
+                blade.style.left = (i / 80 * 100) + '%';
+                blade.style.height = (Math.random() * 15 + 15) + 'px';
+                blade.style.animationDelay = (Math.random() * 2) + 's';
+                blade.style.animationDuration = (Math.random() * 1 + 2.5) + 's';
+                container.appendChild(blade);
+            }
+        }
+
+        function startMeadowScene() {
+            // Dove flies in
+            setTimeout(() => {
+                const dove = document.getElementById('doveContainer');
+                dove.classList.add('fly-in');
+
+                // Letter appears after dove arrives
+                setTimeout(() => {
+                    const letter = document.getElementById('letterContainer');
+                    letter.classList.add('show');
+
+                    // Stop dove flapping
+                    dove.querySelector('.dove').style.animationPlayState = 'paused';
+                }, LETTER_DELAY - DOVE_DELAY);
+            }, DOVE_DELAY);
+        }
+
+        // ============================================
+        // TRANSITION: MEADOW → DARK WORLD
+        // ============================================
+        function openLetter() {
+            const meadow = document.getElementById('scene-meadow');
+            const dark = document.getElementById('scene-dark');
+
+            // Fade to black
+            dark.style.display = 'block';
+
+            let opacity = 0;
+            const fadeInterval = setInterval(() => {
+                opacity += 0.02;
+                dark.style.opacity = opacity;
+                if (opacity >= 1) {
+                    clearInterval(fadeInterval);
+                    meadow.style.display = 'none';
+                    startDarkScene();
+                }
+            }, 30);
+        }
+
+        // ============================================
+        // SCENE 3: DARK WORLD
+        // ============================================
+        function startDarkScene() {
+            createDarkHearts();
+            createFloatingLoveTexts();
+        }
+
+        function createDarkHearts() {
+            const container = document.getElementById('darkHearts');
+            const hearts = ['💕', '💖', '💗', '💓', '✨', '💝'];
+
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'dark-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = (Math.random() * 8) + 's';
+                heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        function createFloatingLoveTexts() {
+            const container = document.getElementById('floatingTexts');
+            const messages = [
+                'yêu Chi', 'yêu Chi', 'yêu Chi',
+                'Chi sinh nhật vui vẻ nhoo',
+                'yêu Chi', 'yêu Chi',
+                'Chi sinh nhật vui vẻ nhoo',
+                'yêu Chi', 'yêu Chi', 'yêu Chi',
+                'Chi sinh nhật vui vẻ nhoo',
+                'yêu Chi', 'yêu Chi',
+            ];
+
+            const colors = [
+                '#FF69B4', '#FF85C2', '#FFB6C1', '#FF1493',
+                '#FF6EB4', '#FF82AB', '#FF34B3', '#FF8DC7',
+                '#FFA6D2', '#FF7EB3', '#FF5DA2', '#FF4D94'
+            ];
+
+            // Create many text streams - diagonal from top-right to bottom-left
+            const totalStreams = 35;
+
+            for (let i = 0; i < totalStreams; i++) {
+                setTimeout(() => {
+                    createTextStream(container, messages, colors, i);
+                }, Math.random() * 3000); // Stagger start
+            }
+
+            // Keep creating new streams
+            setInterval(() => {
+                createTextStream(container, messages, colors, Math.random() * 1000);
+            }, 800);
+        }
+
+        function createTextStream(container, messages, colors, seed) {
+            const text = document.createElement('div');
+            text.className = 'floating-text';
+            text.textContent = messages[Math.floor(Math.random() * messages.length)];
+
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            text.style.color = color;
+
+            // Font size variety
+            const fontSize = Math.random() * 1.2 + 0.7;
+            text.style.fontSize = fontSize + 'rem';
+            text.style.fontWeight = Math.random() > 0.5 ? '400' : '700';
+
+            // Start position: spread across the top-right area
+            const startX = window.innerWidth * (0.4 + Math.random() * 0.7);
+            const startY = -50 - Math.random() * 200;
+
+            text.style.left = startX + 'px';
+            text.style.top = startY + 'px';
+
+            container.appendChild(text);
+
+            // Animate diagonally: top-right → bottom-left
+            const speed = Math.random() * 0.4 + 0.3; // pixels per frame
+            const angle = Math.PI * (0.6 + Math.random() * 0.3); // ~110-160 degrees
+            const vx = Math.cos(angle) * speed * 60;
+            const vy = Math.sin(angle) * speed * 60;
+
+            let x = startX;
+            let y = startY;
+            let frame;
+
+            const totalDistance = Math.sqrt(
+                Math.pow(window.innerWidth, 2) + Math.pow(window.innerHeight, 2)
+            ) * 1.3;
+
+            function animate() {
+                x += vx * 0.016; // ~60fps
+                y += vy * 0.016;
+
+                // Calculate progress (0 = start, 1 = end)
+                const distFromStart = Math.sqrt(
+                    Math.pow(x - startX, 2) + Math.pow(y - startY, 2)
+                );
+                const progress = distFromStart / totalDistance;
+
+                // Opacity: fade in → full → fade out
+                let opacity;
+                if (progress < 0.15) {
+                    opacity = progress / 0.15; // Fade in
+                } else if (progress > 0.7) {
+                    opacity = Math.max(0, 1 - (progress - 0.7) / 0.3); // Fade out
+                } else {
+                    opacity = 1; // Full opacity in middle
+                }
+
+                // Also scale text slightly based on progress
+                const scale = 0.8 + progress * 0.4;
+
+                text.style.transform = `translate(${x - startX}px, ${y - startY}px) scale(${scale})`;
+                text.style.opacity = opacity * 0.85;
+
+                // Remove when off screen
+                if (x < -300 || y > window.innerHeight + 200 || progress > 1) {
+                    text.remove();
+                    return;
+                }
+
+                frame = requestAnimationFrame(animate);
+            }
+
+            frame = requestAnimationFrame(animate);
+        }
+
+        // ============================================
+        // INITIALIZATION
+        // ============================================
+        document.addEventListener('DOMContentLoaded', () => {
+            createFloatingIcons();
+            createSparkles();
+            createGrass();
+            startLoading();
+        });
+    </script>
+</body>
+
+</html>
